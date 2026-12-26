@@ -1,0 +1,65 @@
+run:
+  mode: "sentaurus_topology_loop"
+  voltage_class: "120V"
+  voltage_classes: ["12V", "48V", "120V", "200V"]
+  baseline_topology: "T1/single-RESURF/no-field-plate/STI"
+  policy: "plmabo"
+  seed: 42
+  seeds: [42, 43, 44, 45, 46]
+
+budget:
+  N_max: 150
+  n_brief: 30
+  n_full_min: 30
+
+optimizer:
+  owner: "optimization/LLM_BO/paper_optimizers.py"
+  pool_size: 256
+  top_k: 6
+  n_init_per_topology: 5
+  initial_design: "lhs"
+  initial_workers: 1
+
+llm:
+  provider: "deepseek"
+  env_file: ".env"
+  agent_specification_calls: 1
+  bo_guidance: "A1/A2 enabled by the plmabo policy"
+
+simulator:
+  backend: "sentaurus"
+  release: "W-2024.09-SP1"
+  python_executable_env: "POWERAGENT_SENTAURUS_EXECUTABLE"
+  sentaurus_python: ""
+  bridge: "scripts/sentaurus_bridge.py"
+  tool_chain: ["sprocess", "sdevice-bv", "sdevice-onstate", "svisual"]
+  timeout_seconds: 7200
+  simulator_calls_per_evaluation: 1
+  result_contract: "poweragent_result.json"
+
+topology:
+  baseline_parameter_count: 7
+  knowledge_is_candidate_pool: false
+  operations:
+    - "add_resurf_region"
+    - "add_field_plate"
+    - "replace_field_oxide"
+    - "segment_drift_region"
+    - "resize_drift_region"
+
+cases:
+  - name: "12V"
+    bv_min_V: 12.0
+  - name: "48V"
+    bv_min_V: 48.0
+  - name: "120V"
+    bv_min_V: 120.0
+  - name: "200V"
+    bv_min_V: 200.0
+
+outer_policy:
+  topology_record_contract: true
+  D1_D2_D3_contract: true
+  topology_exploration_enabled: true
+  invalid_sketch_replacement_attempts: 3
+  final_selection: "last_in_loop_d1"

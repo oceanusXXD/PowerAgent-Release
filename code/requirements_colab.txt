@@ -1,0 +1,20 @@
+# Google Colab / Linux CPU dependencies for PowerAgent 5-domain x 10-benchmark suite
+# Note: Ngspice (>=42) for D1-A/D1-B is installed via conda-forge (condacolab).
+# Note: jahs-bench requires Python <=3.10; use a Python 3.10 conda env for D3-A/D3-B if Colab uses 3.11+.
+numpy>=1.24,<2.0
+scipy>=1.10
+scikit-learn>=1.3
+pandas>=2.0
+pyyaml>=6.0
+python-dotenv>=1.0
+openai>=1.30
+optuna>=3.5
+cma>=3.3
+smac>=2.1
+ConfigSpace>=1.2
+mujoco>=3.1
+pybamm>=24.5
+pybop>=24.10
+lightgbm>=4.0
+kaggle>=1.6
+pytest>=7.4

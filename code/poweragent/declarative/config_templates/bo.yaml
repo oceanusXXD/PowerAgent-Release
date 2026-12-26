@@ -1,0 +1,69 @@
+parameters:
+  - name: L_channel
+    role: optimize
+    range: [3.0, 10.0]
+    step: 0.1
+    transform: linear
+  - name: pad
+    role: fixed
+    value: 0.05
+
+derived_parameters: []
+parameter_constraints: []
+
+sampling_config:
+  method: lhs
+  n_samples: 3
+  random_state: 42
+
+file_config:
+  doe_output_filename: agent_files/csv/exported_doe.csv
+  results_summary_filename: agent_files/csv/results_summary.csv
+
+simulation_config:
+  simulation_tool_name: [device, VTH]
+  csv_output_tool_name: SV
+  max_wait_time: 3600
+  check_interval: 5
+  max_read_attempts: 10
+
+index_config:
+  enabled: false
+  start_from: 0
+
+bo_run_config:
+  iterations: 1
+  batch_size: 1
+  early_stop_window: 1
+  early_stop_threshold: 0.00000001
+  fom_min_threshold: -1.0
+
+simulation_tasks:
+  - name: NMOS_IDVG
+    type: IdVg
+    conditions:
+      VDS: 1.0
+    weight: 1.0
+    result_pattern: "n{node_id}_IdVg.csv"
+    x_col: V_gate
+    y_col: I_drain
+    model_domain: linear
+    min_y_threshold: 1.0e-12
+
+primary_objective: TargetError
+
+feature_registry:
+  I_at_VGS_10:
+    formula: "interp_x('NMOS_IDVG', 10.0)"
+    unit: A
+  TargetError:
+    formula: "abs(I_at_VGS_10 - 0.000119214)"
+    unit: A
+    gp:
+      train: true
+      transform: null
+      objective: minimize
+      bound_min: 0.0
+    opt:
+      objective: minimize
+      weight: 1.0

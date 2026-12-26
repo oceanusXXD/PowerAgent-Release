@@ -1,5 +1,22 @@
 # PowerAgent
 
+## v2.1 and the nine published benchmarks
+
+Run these commands from `PowerAgent-Release/`, one level above this directory.
+
+| Task | Entry point |
+|---|---|
+| Recompute both published leaderboards | `python analysis/compute_tables.py` |
+| Check the v2.1 patch offline | `python v21_patch/test_v2_patch.py` |
+| Run one v2.1 benchmark | [Single-job launcher and settings](../v21_patch/README.md) |
+| Inspect the base suite used for baselines and ablations | `python code/scripts/run_experiment_suite.py --help` |
+
+The v2.1 launcher loads the shared suite from this directory and applies [the patch](../v21_patch/v2_patch.py) in memory. The five simulator families live under `poweragent/domains/simulators/`. For the published runs, see the [data guide](../results_summary/DATA_GUIDE.md).
+
+## Separate Sentaurus workflow
+
+`main.py` launches the original LDMOS workflow described below. Its commands run from `code/`.
+
 Submission code for the hierarchical LDMOS design policy. The outer agent
 allocates a shared Sentaurus budget across topologies. PLMABO optimizes
 continuous parameters inside one topology.

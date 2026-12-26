@@ -1,13 +1,16 @@
 # PowerAgent + PLMABO 10-Benchmark Suite
 
+Run the examples below from `PowerAgent-Release/code/`. They use the base suite. The published comparison covers nine benchmarks, omitting D2-B. Its LLM results use seed 42. The five-seed command below illustrates a batch run.
+
+For v2.1, start at the repository root and follow the [patch instructions](../../v21_patch/README.md). To reproduce the tables offline, use the [analysis script](../../analysis/README.md).
+
 Unified orchestrator: `scripts/run_experiment_suite.py`
 
-The ZIP's `outputs/suite_10benchmarks` is a historical snapshot. New CLI runs
-and summaries default to `var/suite_<source-hash>`. Use one checkout and
+New CLI runs and summaries default to `var/suite_<source-hash>`. Use one checkout and
 one environment per benchmark. The suite refuses to combine different code
 revisions or different data and core runtime versions within a benchmark.
 Keep partial logs in place and use a new root for retries. See the
-[Windows and Colab instructions](../../README.md) for the nine-benchmark campaign.
+[published results and setup instructions](../../README.md) for the nine-benchmark campaign.
 The suite also supports D2-B separately.
 
 ## 1. Benchmarks (5 Domains x 2 = 10 Real Simulators)
@@ -26,7 +29,7 @@ The suite also supports D2-B separately.
 
 ## 2. Key CLI Modes
 - `check-env`: inspect available simulators and optimizers
-- `estimate-calls`: compute exact LLM call counts and token estimates
+- `estimate-calls`: estimate LLM calls and tokens
 - `run-cpu-only`: run all 0-LLM baselines (`--include-defensive-cpu` adds Appendix D-1/D-2)
 - `run-main`: run Panel A/B/C methods (supports `--domains`, `--methods`, `--seeds`, `--workers`, `--skip-existing`)
 - `run-ablation`: run RQ2 outer/inner/prompt/fixed-AF ablations

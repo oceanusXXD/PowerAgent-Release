@@ -3,7 +3,7 @@
 > 一句话看懂这个项目：**让大模型当“懂物理、会看诊断报告的架构师”，让贝叶斯优化当“精调参数的数学家”，两者搭档在 5 个完全不同的科学/工程领域里自动改结构、调参数。**
 >
 > - **代码与报告（本仓库）**：开源代码 + 独立 `v2.1` 补丁 + 精简汇总 CSV/JSON + 完整技术附录
-> - **完整原始实验数据（178.41 MB 压缩包，7,321 个文件）**：待上传 Google Drive 后补充链接（校验见 [`results_summary/DATA_GUIDE.md`](results_summary/DATA_GUIDE.md)）
+> - **完整原始实验数据（`138.79 MB` 压缩包，6,959 个文件）**：已上传 [GitHub Release `v2.1-data`](https://github.com/oceanusXXD/PowerAgent-Release/releases/tag/v2.1-data)（说明与校验见 [`results_summary/DATA_GUIDE.md`](results_summary/DATA_GUIDE.md)）
 > - **当前推荐查看版本**：基础冻结版 **`v5.1`**（含完整消融、跨模型、防污染与防御实验）+ 通用升级版 **`v2.1`**（9 域全面超越 `v5.1`，`8 胜 / 1 平 / 0 负`）
 
 ---
@@ -191,12 +191,14 @@ python code/scripts/run_experiment_suite.py --help
 
 > 详细依赖（`ngspice>=42`、`mujoco`、`jahs-bench`、`pybamm`、`smac`、`optuna`）见 `code/requirements_colab.txt` 与 `code/scripts/README_EXPERIMENTS.md`。
 
-### 大体积原始实验数据（Google Drive）
+### 大体积原始实验数据（GitHub Release）
 
-完整原始日志（`540` 次 CPU 基线/防御实验 + `v5.1` 全部主表/消融/跨底座/交叉矩阵 + `v2.1` 全部 17 次逐评估日志 + 汇总报表，共 **7,321 个文件**，gzip 压缩后 **`178.41 MB`**）的说明与 `SHA256` 校验见 [`results_summary/DATA_GUIDE.md`](results_summary/DATA_GUIDE.md)。
+完整原始日志（`540` 次 CPU 基线/防御实验 + `v5.1` 全部主表/消融/跨底座/交叉矩阵 + `v2.1` 全部 17 次逐评估日志 + 汇总报表，共 **6,959 个文件**，已剔除加密推理块 `llm_audit.jsonl` 并经 `gzip -9` 压缩为 **`138.79 MB`**）可直接从 Release 下载：
 
-- **Google Drive 下载链接**：*（上传中，完成后在此回填分享链接）*
-- **文件校验 (`SHA256`)**：`fca0662f9f9866a91f41bb3d502e9984d3a40556fdd6574e2465e391365add42`
+- **下载页面**：https://github.com/oceanusXXD/PowerAgent-Release/releases/tag/v2.1-data
+- **直接下载**：https://github.com/oceanusXXD/PowerAgent-Release/releases/download/v2.1-data/poweragent_results_compact_20261226.tar.gz
+- **文件校验 (`SHA256`)**：`b54416d46ee390a195f9791fe78526ae3869ad6304306fe44c77f62113664e60`
+- 目录说明与解压校验命令见 [`results_summary/DATA_GUIDE.md`](results_summary/DATA_GUIDE.md)。
 
 ---
 

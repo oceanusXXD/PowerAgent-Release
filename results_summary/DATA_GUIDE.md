@@ -1,18 +1,19 @@
-# 完整原始实验数据说明（Google Drive 数据包）
+# 完整原始实验数据说明（GitHub Release 数据包）
 
-由于原始逐评估日志、GP 决策日志与 LLM 审计日志总体积超过 800 MB（解压态），已统一打包为单个 `.tar.gz` 放在 Google Drive，便于复核与二次分析。
+由于原始逐评估日志与 GP 决策日志总体积较大，已剔除不含关键指标的 `llm_audit.jsonl`（其中含加密推理 base64 块）并经 `gzip -9` 压缩为单个 `.tar.gz`，直接挂载在 GitHub Release，便于下载复核与二次分析。
 
 ## 文件信息
 
-- **文件名**：`poweragent_full_results_20261226.tar.gz`
-- **压缩包体积**：`178.41 MB`（含 `7,321` 个文件）
-- **SHA256**：`fca0662f9f9866a91f41bb3d502e9984d3a40556fdd6574e2465e391365add42`
-- **Google Drive 链接**：*（上传完成后更新）*
+- **文件名**：`poweragent_results_compact_20261226.tar.gz`
+- **压缩包体积**：`138.79 MB`（含 `6,959` 个文件）
+- **SHA256**：`b54416d46ee390a195f9791fe78526ae3869ad6304306fe44c77f62113664e60`
+- **Release 页面**：https://github.com/oceanusXXD/PowerAgent-Release/releases/tag/v2.1-data
+- **直接下载**：https://github.com/oceanusXXD/PowerAgent-Release/releases/download/v2.1-data/poweragent_results_compact_20261226.tar.gz
 
 ## 解压后目录结构
 
 ```text
-poweragent_full_results_20261226/
+poweragent_results_compact_20261226/
 ├── PowerAgent_results/
 │   ├── colab_30dbe8e879f7_s42/          # v5.1 表 1 主实验 72/72 LLM 正式结果
 │   ├── colab_30dbe8e879f7_3seed/        # v5.1 主方法 3-seed（及 *_r2 / *_v6_* 续跑批次）
@@ -26,14 +27,14 @@ poweragent_full_results_20261226/
 └── REPORT_TECHNICAL_APPENDIX.md         # 完整技术版附录账本
 ```
 
-*(已剔除重复的 `_overnight_gh_20261226` 备份目录与全部本机 `runtime/` 缓存、密钥和私有中继脚本。)*
+*(已剔除重复的 `_overnight_gh_20261226` 备份目录、`llm_audit.jsonl` 以及全部本机 `runtime/` 缓存、密钥和私有中继脚本。)*
 
 ## 校验与解压
 
 ```bash
 # Linux / macOS / Git Bash
-echo "fca0662f9f9866a91f41bb3d502e9984d3a40556fdd6574e2465e391365add42  poweragent_full_results_20261226.tar.gz" | sha256sum -c -
-tar -xzf poweragent_full_results_20261226.tar.gz
+echo "b54416d46ee390a195f9791fe78526ae3869ad6304306fe44c77f62113664e60  poweragent_results_compact_20261226.tar.gz" | sha256sum -c -
+tar -xzf poweragent_results_compact_20261226.tar.gz
 ```
 
 每次正式运行目录下通常包含：

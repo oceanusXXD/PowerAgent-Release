@@ -182,6 +182,18 @@ PowerAgent-Release/
 └── results_summary/                  # 精简可读汇总（CSV / JSON / DATA_GUIDE.md）
 ```
 
+### 在 Google Colab 复算两版主表
+
+实验在 Google Colab 上运行。仓库和数据包均公开，查看和下载无需登录。复算排名与统计检验只需仓库内的 CSV 和 SciPy，无需下载原始包或调用模型。在新的 Colab 笔记本中运行以下单元格。
+
+```python
+!git clone --depth 1 https://github.com/oceanusXXD/PowerAgent-Release.git
+%cd PowerAgent-Release
+!python analysis/compute_tables.py
+```
+
+复算输出中，v2.1 总榜和自主榜的平均名次分别为 1.67 和 1.44。重新运行基准时需按领域选择环境。两版主方法的 D3-A、D3-B 使用 Python 3.10.22 和 NumPy 1.23.5，其余基准使用 Python 3.11.18 和 NumPy 2.4.6。具体版本见各次 `run_summary.json` 的 `provenance` 字段。
+
 ### 本地复算
 
 从 `PowerAgent-Release` 根目录运行。统计复算只需要 SciPy，离线补丁检查和主程序帮助需要项目依赖。以下命令均不调用模型。
@@ -195,7 +207,7 @@ python v21_patch/test_v2_patch.py
 python code/scripts/run_experiment_suite.py --help
 ```
 
-[补丁说明](v21_patch/README.md) 给出了依赖、运行目录和单任务示例。需要实际运行基准时，再参考 [Colab 依赖](code/requirements_colab.txt) 和[实验说明](code/scripts/README_EXPERIMENTS.md)。该实验说明的示例从 `code/` 目录运行，示例中的 5 种子命令用于演示批量运行。复核主表时使用上面的统计命令即可。
+[补丁说明](v21_patch/README.md) 给出了依赖、运行目录和单任务示例。需要实际运行基准时，可参考 [Colab 通用依赖](code/requirements_colab.txt) 和[实验说明](code/scripts/README_EXPERIMENTS.md)。通用依赖文件与历史运行的包版本有差异。该实验说明的示例从 `code/` 目录运行，示例中的 5 种子命令用于演示批量运行。复核主表时使用上面的统计命令即可。
 
 ### 大体积原始实验数据（GitHub Release）
 

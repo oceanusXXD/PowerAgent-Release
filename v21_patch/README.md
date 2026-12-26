@@ -42,4 +42,11 @@ python --% v21_patch/v21_job_one.py {\"domain_id\":\"D4-A_robogrammar_steps\",\"
 
 [发布的 17 次运行](../results_summary/v21_17runs_summary.csv)覆盖 9 个基准的 seed=42，另在 D1-A、D3-B、D4-A、D4-B 补跑种子 43 和 44。880 次调用请求 `fast`，返回 `default`。每次的 `gp_time_s` 都为 0，视为缺失，无法据此估计 GP 成本。
 
+17 次实验在 Google Colab 的两个 Python 环境中完成。下表摘自各次 `run_summary.json` 的 `provenance` 字段。`code/requirements_colab.txt` 是通用安装清单，其 NumPy 范围与这两套历史环境均有差异。
+
+| 基准 | 运行次数 | Python | NumPy | SciPy | scikit-learn |
+|---|---:|---|---|---|---|
+| D3-A、D3-B | 4 | 3.10.22 | 1.23.5 | 1.10.1 | 1.0.2 |
+| 其余 7 个基准 | 13 | 3.11.18 | 2.4.6 | 1.17.1 | 1.9.1 |
+
 v2.1 原始记录的源码标识为 `682420cfff79`，提示词版本为 `v5`，GP 标记为 `feasibility-penalized-v1`。发布仓库的 `code/` 使用 v5.1，提示词版本为 `v5.1`，GP 标记为 `diagnostic-margin-cbo-v5.1`。上面的单任务示例在当前代码上加载补丁。核查历史成绩时以[发布包中的逐评估记录](../results_summary/DATA_GUIDE.md)为准。

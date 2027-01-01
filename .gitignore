@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+outputs*/
+cache/
+responses.jsonl
+llm_audit.jsonl
+data/
+*.zip
+.venv/
